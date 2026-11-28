@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Cryptography Project</title>
+<!--
+  HOW TO USE (only 3 edits):
+  1. Put your diagram image in the same folder, e.g. diagram.png, then change DIAGRAM_FILE below.
+  2. Paste your Python code between <script type="text/plain" id="code-source"> and </script> near the bottom.
+  3. Change the title / description text if you like.
+-->
+<style>
+  :root {
+    --bg: #f3f5f2;
+    --surface: #ffffff;
+    --ink: #17231d;
+    --muted: #5b6b62;
+    --line: #d5ddd7;
+    --accent: #0f6b4f;
+    --code-bg: #14201a;
+    --code-ink: #e4efe8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1613;
+      --surface: #16201b;
+      --ink: #e6efe9;
+      --muted: #94a69b;
+      --line: #28372f;
+      --accent: #4fd1a1;
+      --code-bg: #0a100d;
+      --code-ink: #e4efe8;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .lead { color: var(--muted); max-width: 60ch; margin: 0 0 48px; }
+  section { margin-bottom: 56px; }
+  h2 { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 4px solid var(--accent); }
+
+  .diagram {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+  .diagram img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .diagram .empty { color: var(--muted); padding: 48px 0; }
+  .diagram figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+
+  .code-box { border-radius: 8px; overflow: hidden; background: var(--code-bg); }
+  .code-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.1);
+    color: #9db3a6; font-size: .85rem;
+  }
+  .copy-btn {
+    font: inherit; cursor: pointer; color: #e4efe8;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 6px; padding: 4px 12px;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,.16); }
+  .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copy-btn.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+  pre { margin: 0; padding: 16px; overflow-x: auto; }
+  code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+    font-size: .88rem; line-height: 1.55; color: var(--code-ink); white-space: pre;
+  }
+  footer { color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Cryptography Project</h1>
+  <p class="lead">A short description of what this project does and which algorithm it uses.</p>
+
+  <!-- PART 1: DIAGRAM -->
+  <section>
+    <h2>Diagram</h2>
+    <figure class="diagram" style="margin:0">
+      <img id="diagram-img" alt="Project diagram" hidden>
+      <p class="empty" id="diagram-empty">Diagram not found. Check the file name in DIAGRAM_FILE.</p>
+      <figcaption>Figure 1: Project overview</figcaption>
+    </figure>
+  </section>
+
+  <!-- PART 2: PYTHON CODE -->
+  <section>
+    <h2>Python code</h2>
+    <div class="code-box">
+      <div class="code-bar">
+        <span>main.py</span>
+        <button class="copy-btn" id="copy-btn" type="button">Copy</button>
+      </div>
+      <pre><code id="code-view"></code></pre>
+    </div>
+  </section>
+
+  <footer>Made by YOUR NAME</footer>
+</main>
+
+<!-- ===== PASTE YOUR PYTHON CODE BELOW (replace the example) ===== -->
+<script type="text/plain" id="code-source">
+# Example: Caesar cipher (replace this with your own code)
+
+
+import random
+from sympy import randprime
+
+# ==========================================
+# PART 1: USER INPUT
+# ==========================================
+
+bit = int(input("Enter bit size for p: "))
+
+if bits < 8:
+    raise ValueError("Bit size must be at least 8.")
+
+# ==========================================
+# PART 2: PARAMETER GENERATION
+# ==========================================
+
+# Generate prime p according to bit size
+p = int(randprime(2**(bit - 1), 2**bit))
+
+# Generate primitive root g
+g = random.randint(2, p - 2)
+
+
+# ==========================================
+# PART 3: THREE-PARTY DIFFIE-HELLMAN
+# ==========================================
+
+while True:
+
+    # Individual private values
+    a = random.randint(2, p - 2)
+    b = random.randint(2, p - 2)
+    c = random.randint(2, p - 2)
+
+    # Round 1: Public values
+    A = pow(g, a, p)
+    B = pow(g, b, p)
+    C = pow(g, c, p)
+
+    # Round 2: Intermediate values
+    A2 = pow(C, a, p)
+    B2 = pow(A, b, p)
+    C2 = pow(B, c, p)
+
+    # Round 3: Shared secret
+    x_alice = pow(C2, a, p)
+    x_bob = pow(A2, b, p)
+    x_charlie = pow(B2, c, p)
+
+    assert x_alice == x_bob == x_charlie
+
+    x = x_alice
+
+    # Ensure valid ElGamal private key
+    if x != p - 1:
+        break
+
+print("\n===== GENERATED PARAMETERS =====")
+print("Bit size:", bits)
+print("Prime p:", p)
+print("Generator g:", g)
+
+
+print("\n===== 3PDH SHARED SECRET =====")
+print("Alice:", x_alice)
+print("Bob:", x_bob)
+print("Charlie:", x_charlie)
+
+# ==========================================
+# PART 4: ELGAMAL KEY GENERATION
+# ==========================================
+
+# 3PDH shared secret becomes ElGamal private key
+y = pow(g, x, p)
+
+print("\n===== ELGAMAL KEY GENERATION =====")
+print("Private key x:", x)
+print("Public key (p, g, y):")
+print(p, "\n")
+print(g, "\n")
+print(y, "\n")
+
+# ==========================================
+# PART 5: TEXT INPUT
+# ==========================================
+
+message = input("\nEnter plaintext message: ")
+
+# Convert text into integer
+message_bytes = message.encode("utf-8")
+m = int.from_bytes(message_bytes, byteorder="big") + 1
+
+# Check plaintext range
+if m >= p:
+    raise ValueError(
+        "Message is too long for the selected prime size. "
+        "Please increase the bit size of p."
+    )
+
+# ==========================================
+# PART 6: ELGAMAL ENCRYPTION
+# ==========================================
+
+# Generate random ephemeral key
+k = random.randint(1, p - 2)
+
+# Encryption
+C1 = pow(g, k, p)
+shared = pow(y, k, p)
+C2 = (m * shared) % p
+
+print("\n===== ELGAMAL ENCRYPTION =====")
+print("Original message:", message)
+print("Plaintext integer:", m)
+print("Ephemeral key k:", k)
+print("Ciphertext C1:", C1)
+print("Ciphertext C2:", C2)
+
+# ==========================================
+# PART 7: ELGAMAL DECRYPTION
+# ==========================================
+
+# Calculate shared encryption value
+s = pow(C1, x, p)
+
+# Calculate modular inverse
+s_inverse = pow(s, -1, p)
+
+# Recover plaintext integer
+decrypted_int = (C2 * s_inverse) % p
+
+# Remove the offset
+original_int = decrypted_int - 1
+
+# Convert integer back to original UTF-8 bytes
+decrypted_bytes = original_int.to_bytes(
+    len(message_bytes),
+    byteorder="big"
+)
+
+decrypted_message = decrypted_bytes.decode("utf-8")
+
+print("\n===== ELGAMAL DECRYPTION =====")
+print("Shared encryption value:", s)
+print("Modular inverse:", s_inverse)
+print("Decrypted integer:", decrypted_int)
+print("Decrypted message:", decrypted_message)
+
+# ==========================================
+# PART 8: VERIFICATION
+# ==========================================
+
+assert decrypted_message == message
+
+print("\nSUCCESS: Message decrypted correctly!")
+
+
+
+<script>
+  // ===== CHANGE THIS to your image file name =====
+  const DIAGRAM_FILE = "diagram.png";
+  // ===============================================
+
+  // Load diagram
+  const img = document.getElementById("diagram-img");
+  const empty = document.getElementById("diagram-empty");
+  img.onload = () => { img.hidden = false; empty.hidden = true; };
+  img.src = DIAGRAM_FILE;
+
+  // Show code (textContent keeps it exactly as written)
+  const source = document.getElementById("code-source").textContent.replace(/^\n/, "").replace(/\s+$/, "");
+  document.getElementById("code-view").textContent = source;
+
+  // Copy button
+  const btn = document.getElementById("copy-btn");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(source);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = source;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btn.textContent = "Copied!";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
+  });
+</script>
+</body>
+</html>
