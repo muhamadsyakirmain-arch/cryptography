@@ -1,108 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cryptography Project</title>
-<!--
-  HOW TO USE (only 3 edits):
-  1. Put your diagram image in the same folder, e.g. diagram.png, then change DIAGRAM_FILE below.
-  2. Paste your Python code between <script type="text/plain" id="code-source"> and </script> near the bottom.
-  3. Change the title / description text if you like.
--->
+<meta name="description" content="A cryptosystem for group chat communication.">
 <style>
-  :root {
-    --bg: #f3f5f2;
-    --surface: #ffffff;
-    --ink: #17231d;
-    --muted: #5b6b62;
-    --line: #d5ddd7;
-    --accent: #0f6b4f;
-    --code-bg: #14201a;
-    --code-ink: #e4efe8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1613;
-      --surface: #16201b;
-      --ink: #e6efe9;
-      --muted: #94a69b;
-      --line: #28372f;
-      --accent: #4fd1a1;
-      --code-bg: #0a100d;
-      --code-ink: #e4efe8;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-    line-height: 1.6;
-  }
-  main { max-width: 1100px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; letter-spacing: -0.02em; }
-  .lead { color: var(--muted); max-width: 100%; margin: 0 0 48px; font-size: 1.05rem; text-align: justify; text-justify: inter-word; hyphens: none; }
-  section { margin-bottom: 56px; }
-  h2 { font-size: 1.3rem; margin: 0 0 16px; padding-left: 12px; border-left: 4px solid var(--accent); }
+:root{--bg:#f6f7f4;--surface:#ffffff;--text:#1b2421;--muted:#5d6b66;--line:#d9dfdb;--accent:#0f7b6c;--accent2:#c2410c;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f1715;--surface:#16211e;--text:#e8efec;--muted:#93a39d;--line:#27363256;--accent:#3dd6bd;--accent2:#fb923c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
 
-  .diagram {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px;
-    text-align: center;
-  }
-  .diagram img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-  .diagram .empty { color: var(--muted); padding: 48px 0; }
-  .diagram figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+/* Navigation */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+nav .logo{font:700 22px Georgia,serif;text-decoration:none;color:var(--text);margin-right:auto}
+nav a.l{color:var(--muted);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.ghost{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px}
+.ghost:hover{border-color:var(--accent);color:var(--accent)}
 
-  .code-box { border-radius: 8px; overflow: hidden; background: var(--code-bg); }
-  .code-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.1);
-    color: #9db3a6; font-size: .85rem;
-  }
-  .copy-btn {
-    font: inherit; cursor: pointer; color: #e4efe8;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
-    border-radius: 6px; padding: 4px 12px;
-  }
-  .copy-btn:hover { background: rgba(255,255,255,.16); }
-  .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .copy-btn.done { background: var(--accent); border-color: var(--accent); color: #fff; }
-  pre { margin: 0; padding: 16px; overflow-x: auto; }
-  code {
-    font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
-    font-size: .88rem; line-height: 1.55; color: var(--code-ink); white-space: pre;
-  }
-  footer { color: var(--muted); font-size: .85rem; }
+/* Intro */
+.intro{padding:64px 0 40px}
+.intro h1{font-size:clamp(36px,6vw,58px);margin-bottom:18px}
+.lead{color:var(--muted);margin:0;text-align:justify;text-justify:inter-word;hyphens:none}
+
+/* Sections */
+section{padding:56px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:34px;margin-bottom:24px}
+section p.desc{color:var(--muted);margin:0 0 18px;text-align:justify;text-justify:inter-word;hyphens:none}
+
+/* Diagram */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center;margin:0}
+.diagram img{max-width:100%;height:auto;display:block;margin:0 auto}
+.diagram .empty{color:var(--muted);padding:48px 0;margin:0}
+.diagram figcaption{margin-top:12px;color:var(--muted);font-size:14px}
+
+/* Code box */
+.code-box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b1311}
+.code-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.1);color:#93a39d;font-size:14px}
+.copy-btn{font:inherit;font-size:14px;cursor:pointer;color:#e8efec;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 14px}
+.copy-btn:hover{background:rgba(255,255,255,.16)}
+.copy-btn.done{background:#3dd6bd;border-color:#3dd6bd;color:#0f1715}
+pre{margin:0;padding:18px;overflow-x:auto}
+code{font-family:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;font-size:14px;line-height:1.55;color:#e8efec;white-space:pre}
+
+footer{padding:28px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){nav a.l{display:none}}
 </style>
 </head>
 <body>
+
+<nav><div class="wrap">
+  <a class="logo" href="https://muhamadsyakirmain-arch.github.io/portfolio/">SYAKIR.</a>
+  <a class="l" href="#diagram">Diagram</a>
+  <a class="l" href="#code">Code</a>
+  <a class="l" href="https://muhamadsyakirmain-arch.github.io/portfolio/#projects">Back to portfolio</a>
+  <button class="ghost" id="theme" aria-label="Toggle theme">◐ Theme</button>
+</div></nav>
+
 <main>
-  <h1>Personal Cryptography Project</h1>
-  <p class="lead">
+  <div class="wrap intro">
+    <h1>Personal Cryptography Project</h1>
+    <p class="lead">
 Cryptography is widely used in messaging applications such as WhatsApp and Telegram to protect users' messages and ensure secure communication through encryption techniques.
 Cryptosystem is a method of securing digital information by converting readable messages into unreadable formats to prevent unauthorized access. It uses encryption and decryption techniques to ensure data confidentiality and secure communication between users.
-This page show a simple cryptosystem built as a personal project.  
-  </p>
+This page shows a simple cryptosystem built as a personal project.
+    </p>
+  </div>
 
   <!-- PART 1: DIAGRAM -->
-  <section>
+  <section id="diagram"><div class="wrap">
     <h2>Cryptosystem Flow Diagram</h2>
-    <figure class="diagram" style="margin:0">
+    <figure class="diagram">
       <img id="diagram-img" alt="Project diagram" hidden>
       <p class="empty" id="diagram-empty">Diagram not found. Check the file name in DIAGRAM_FILE.</p>
       <figcaption>Figure 1: Project overview</figcaption>
     </figure>
-  </section>
+  </div></section>
 
   <!-- PART 2: PYTHON CODE -->
-  <section>
+  <section id="code"><div class="wrap">
     <h2>Python code</h2>
-    <p>The Python code below demonstrates the simulation of the cryptosystem. </p>
+    <p class="desc">The Python code below demonstrates the simulation of the cryptosystem.</p>
     <div class="code-box">
       <div class="code-bar">
         <span>main.py</span>
@@ -110,10 +96,10 @@ This page show a simple cryptosystem built as a personal project.
       </div>
       <pre><code id="code-view"></code></pre>
     </div>
-  </section>
-
-  <footer>Made by SYAKIR</footer>
+  </div></section>
 </main>
+
+<footer><div class="wrap">Made by SYAKIR</div></footer>
 
 <!-- ===== PASTE YOUR PYTHON CODE BELOW (replace the example) ===== -->
 <script type="text/plain" id="code-source">
@@ -273,25 +259,26 @@ assert decrypted_message == message
 
 print("\nSUCCESS: Message decrypted correctly!")
 </script>
-
+<!-- ===== END OF CODE ===== -->
 
 <script>
   // ===== CHANGE THIS to your image file name =====
   const DIAGRAM_FILE = "3-Party Diffie-Hellman ElGamal Flow.png";
   // ===============================================
 
-  // Load diagram
-  const img = document.getElementById("diagram-img");
-  const empty = document.getElementById("diagram-empty");
-  img.onload = () => { img.hidden = false; empty.hidden = true; };
-  img.src = DIAGRAM_FILE;
+  const $ = s => document.querySelector(s);
 
-  // Show code (textContent keeps it exactly as written)
-  const source = document.getElementById("code-source").textContent.replace(/^\n/, "").replace(/\s+$/, "");
-  document.getElementById("code-view").textContent = source;
+  // Load diagram (encodeURI makes spaces in the file name safe)
+  const img = $("#diagram-img");
+  img.onload = () => { img.hidden = false; $("#diagram-empty").hidden = true; };
+  img.src = encodeURI(DIAGRAM_FILE);
+
+  // Show code exactly as written
+  const source = $("#code-source").textContent.replace(/^\n/, "").replace(/\s+$/, "");
+  $("#code-view").textContent = source;
 
   // Copy button
-  const btn = document.getElementById("copy-btn");
+  const btn = $("#copy-btn");
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(source);
@@ -307,6 +294,15 @@ print("\nSUCCESS: Message decrypted correctly!")
     btn.classList.add("done");
     setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
   });
+
+  // Theme toggle (same key as your portfolio, so the choice is shared)
+  const root = document.documentElement;
+  try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; } catch (e) {}
+  $("#theme").onclick = () => {
+    const n = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = n;
+    try { localStorage.setItem("theme", n); } catch (e) {}
+  };
 </script>
 </body>
 </html>
